@@ -1,68 +1,55 @@
-# Eve Wormhole Mapper Documentation
+# EVE Wormhole Mapper Documentation
 
-This repository contains the documentation for the **Eve Wormhole Mapper** tool, built using [Docusaurus](https://docusaurus.io/), a modern static site generator.
+User documentation for [EVE Wormhole Mapper](https://github.com/pfh59/eve-whmapper) (WHMapper), a real-time wormhole
+mapping tool for EVE Online pilots and corporations.
 
-## Table of Contents
+- **Documentation:** https://pfh59.github.io/eve-whmapper-docs/
+- **Application source code, issues and releases:** [pfh59/eve-whmapper](https://github.com/pfh59/eve-whmapper)
+- **Community:** [EVE Online forums thread](https://forums.eveonline.com/t/whmapper/421061)
 
-- [Getting Started](#getting-started)
-- [Development](#development)
-- [Building the Documentation](#building-the-documentation)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
+This repository holds only the documentation site. Report problems with the application itself in the
+[eve-whmapper issue tracker](https://github.com/pfh59/eve-whmapper/issues). Open issues and pull requests here only
+for the documentation.
 
-## Getting Started
+## Working on the documentation
 
-To get started with the documentation locally, clone the repository and install the dependencies:
-
-```bash
-git clone https://github.com/pfh59/eve-whmapper-docs.git
-cd eve-whmapper-docs
-yarn
-```
-
-## Development
-
-Run the following command to start a local development server:
+The site is built with [Docusaurus](https://docusaurus.io/) 3.10. It needs Node.js 20 or later. CI uses the version in
+`.nvmrc`.
 
 ```bash
-yarn start
+npm ci
+npm start        # live preview at http://localhost:3000/eve-whmapper-docs/
+npm run build    # production build in build/
+npm run serve    # serve the production build locally
 ```
 
-This will open the documentation in your browser. Changes to the source files will be reflected live.
+The build fails on broken links or anchors, so run `npm run build` before opening a pull request.
 
-## Building the Documentation
+## Layout
 
-To generate the static site, use:
+| Path                  | Content                                                     |
+| --------------------- | ----------------------------------------------------------- |
+| `docs/home.md`        | Landing page                                                |
+| `docs/GettingStarted` | Installation (Docker, self-hosted) and first start          |
+| `docs/Module`         | One page per feature: map, signatures, routes, statistics…  |
+| `docs/Notes`          | Release notes                                               |
+| `docs/assets/img`     | Screenshots used by the pages                               |
+| `sidebars.js`         | Sidebar structure                                           |
+| `src/`, `static/`     | Theme CSS, custom pages, logo and favicon                   |
 
-```bash
-yarn build
-```
-
-The static files will be output to the `build` directory. You can serve these files using any static hosting service.
+Every page has an "Edit this page" link that opens the source file on GitHub.
 
 ## Deployment
 
-To deploy the documentation to GitHub Pages, use:
-
-### Using SSH:
-
-```bash
-USE_SSH=true yarn deploy
-```
-
-### Without SSH:
-
-```bash
-GIT_USER=<Your GitHub username> yarn deploy
-```
-
-This will build the site and push it to the `gh-pages` branch of the repository.
+The `Documentation` workflow ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) builds the site on every
+pull request. On every push to `main`, it also deploys the site to GitHub Pages with `actions/deploy-pages`. There is no
+`gh-pages` branch and no deploy key, and `npm run deploy` is not used. It can also be run manually from the Actions tab.
 
 ## Contributing
 
-We welcome contributions! If you find any issues or have suggestions for improvement, feel free to open an issue or submit a pull request.
+Fixes and improvements are welcome. Open a pull request against `main`. The CI build must pass and one approval is
+required before merging.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE)
