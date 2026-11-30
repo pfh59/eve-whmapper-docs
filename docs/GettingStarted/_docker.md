@@ -98,3 +98,44 @@ sudo ./stop.sh
 ./stop.ps1
 ```
 </details>
+## AI report for System Intel {#docker-ai-report}
+
+The [Intel dialog](../Module/intel.md) can show a short AI report. It is **disabled by default**; the rest of the dialog works without it. Pick an endpoint and a model in [AI report for System Intel](#ai-report-for-system-intel).
+
+1. Edit `eve-whmapper/docker-compose.yml` and fill in the `Intel__Ai__*` lines of the `whmapper` service `environment` list:
+
+```yaml title="deploy/docker/eve-whmapper/docker-compose.yml"
+  whmapper:
+    environment:
+     # ...
+     - Intel__Ai__Endpoint=https://api.anthropic.com/v1
+     - Intel__Ai__Model=claude-haiku-5-5
+     - Intel__Ai__ApiKey=your_api_key
+```
+
+| Variable | Description |
+|---|---|
+| `Intel__Ai__Endpoint` | Base URL of the OpenAI-compatible API |
+| `Intel__Ai__Model` | Model name, as known by the endpoint |
+| `Intel__Ai__ApiKey` | API key; leave empty for a local server that does not need one |
+| `Intel__Ai__TimeoutSeconds` | Optional: maximum time to wait for the model, in seconds (default `120`) |
+
+The report is enabled when both `Intel__Ai__Endpoint` and `Intel__Ai__Model` are set. The file now holds your API key: keep it private.
+
+2. Recreate the WHMapper container so it reads the new values (`start.sh` alone keeps the old ones):
+
+<details>
+<summary>Linux</summary>
+
+```shell
+sudo docker compose -f ./eve-whmapper/docker-compose.yml up -d whmapper
+```
+</details>
+
+<details>
+<summary>Windows</summary>
+
+```powershell
+docker compose -f ./eve-whmapper/docker-compose.yml up -d whmapper
+```
+</details>

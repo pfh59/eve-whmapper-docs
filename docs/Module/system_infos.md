@@ -10,19 +10,22 @@ When you select a system on the map, two windows open over the map (see [Map pan
 - **System** shows what you need to know about the system: location, security, class and, for wormholes, the effect and statics;
 - **Notes** holds a free-text note about the system, shared with everyone on the map.
 
+The System window also opens the [Intel](./intel.md) dialog: who lives in the system, when they are active and what they fly, from zKillboard data.
+
 ![System window](../assets/img/info/system_info_module.png)
 
 ## Third-party links
 
-The top of the System window links to the selected system on three websites:
+The top of the System window links to the selected system on three websites, and opens the Intel dialog:
 
-![Dotlan, zKillboard and Anoik links](../assets/img/info/system_info_extra_shortcuts.png)
+![Dotlan, zKillboard, Intel and Anoik links](../assets/img/info/system_info_extra_shortcuts.png)
 
 | Link | Use it for |
 |---|---|
 | [Dotlan](https://evemaps.dotlan.net/) | Maps of the region and constellation, jumps and activity |
 | [zKillboard](https://zkillboard.com/) | Recent kills and losses in the system |
 | [Anoik.is](http://anoik.is/) | Wormhole details: effect, statics, celestials |
+| [Intel](./intel.md) | Residents, activity, timezone and fleet composition of the system, from zKillboard data |
 
 ## System details
 
