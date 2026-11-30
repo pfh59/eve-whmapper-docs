@@ -187,6 +187,24 @@ An administrator enables it by setting an AI model in the WHMapper configuration
 
 The report is enabled when both **Endpoint** and **Model** are set. See the installation guide for the steps: [Docker](../GettingStarted/installation.md#ai-report-for-system-intel) or [Self-Hosted](../GettingStarted/installation.md#configuration-reference).
 
+### Endpoint examples {#endpoint-examples}
+
+| Provider | Endpoint | API key | Model names |
+|---|---|---|---|
+| OpenAI | `https://api.openai.com/v1` | Required | [OpenAI models](https://platform.openai.com/docs/models) |
+| Anthropic | `https://api.anthropic.com/v1` | Required | [Anthropic models](https://docs.anthropic.com/en/docs/about-claude/models), e.g. `claude-haiku-5-5` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | Required | [Gemini models](https://ai.google.dev/gemini-api/docs/models) |
+| Ollama (local) | `http://localhost:11434/v1` | Leave empty | Any model pulled with `ollama pull`, e.g. `qwen3:14b` |
+
+This list is **not exhaustive**: any other provider or server with an OpenAI-compatible chat completions API works the same way. Check your provider's documentation for its endpoint and model names.
+
+- When WHMapper runs in Docker, `localhost` is the WHMapper container itself: point to the host or container running Ollama instead (e.g. `http://your-ollama-host:11434/v1`).
+- A local model on a CPU can take minutes per report: raise `Intel.Ai.TimeoutSeconds` if the report shows *AI report unavailable*.
+
+:::note Tested model
+The AI report was tested with **Claude Haiku 5.5** (`claude-haiku-5-5`) through the Anthropic endpoint. Other providers and models should work, but the quality and length of the report depend on the model.
+:::
+
 :::info What is sent to the AI model
 Only the killboard data of the system: its name, the analysis, the hulls, the resident corporations and alliances and the Top 10. Nothing from your maps, signatures, notes or characters is sent.
 :::

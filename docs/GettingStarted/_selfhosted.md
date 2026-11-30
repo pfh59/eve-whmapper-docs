@@ -424,7 +424,7 @@ sc.exe start "WHMapper"
 
 ### AI report for System Intel
 
-The [System Intel](../Module/intel.md) AI report is disabled by default. To enable it, set an OpenAI-compatible endpoint and a model, then restart WHMapper. Any OpenAI-compatible API works: a cloud provider (OpenAI, Mistral, Anthropic, OpenRouter…) or a local model (Ollama, vLLM, LM Studio…).
+The [System Intel](../Module/intel.md) AI report is disabled by default. To enable it, set an OpenAI-compatible endpoint and a model, then restart WHMapper. Any OpenAI-compatible API works: a cloud provider (OpenAI, Mistral, Anthropic, OpenRouter…) or a local model (Ollama, vLLM, LM Studio…). See [Endpoint examples](../Module/intel.md#endpoint-examples).
 
 ```ini title="/etc/whmapper.env"
 Intel__Ai__Endpoint=http://localhost:11434/v1

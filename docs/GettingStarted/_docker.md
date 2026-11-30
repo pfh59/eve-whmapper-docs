@@ -118,7 +118,7 @@ INTEL_AI_API_KEY=your_api_key
 | `INTEL_AI_MODEL` | Model name, as known by the endpoint |
 | `INTEL_AI_API_KEY` | API key; leave empty for a local server that does not need one |
 
-The report is enabled when both `INTEL_AI_ENDPOINT` and `INTEL_AI_MODEL` are set. Protect the file: `sudo chmod 600 eve-whmapper/.env`.
+The report is enabled when both `INTEL_AI_ENDPOINT` and `INTEL_AI_MODEL` are set. See [Endpoint examples](../Module/intel.md#endpoint-examples) for OpenAI, Anthropic, Gemini and Ollama. Protect the file: `sudo chmod 600 eve-whmapper/.env`.
 
 2. Recreate the WHMapper container so it reads the new values (`start.sh` alone keeps the old ones):
 
