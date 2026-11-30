@@ -422,9 +422,9 @@ sc.exe start "WHMapper"
 | `Intel.Ai.ApiKey` | `Intel__Ai__ApiKey` | *(empty)* | API key of the AI provider; leave empty for a local server that does not need one |
 | `Intel.Ai.TimeoutSeconds` | `Intel__Ai__TimeoutSeconds` | `120` | Maximum time to wait for the AI model, in seconds |
 
-### AI report for System Intel
+### AI report for System Intel {#selfhosted-ai-report}
 
-The [System Intel](../Module/intel.md) AI report is disabled by default. To enable it, set an OpenAI-compatible endpoint and a model, then restart WHMapper. Any OpenAI-compatible API works: a cloud provider (OpenAI, Mistral, Anthropic, OpenRouter…) or a local model (Ollama, vLLM, LM Studio…). See [Endpoint examples](../Module/intel.md#endpoint-examples).
+The [System Intel](../Module/intel.md) AI report is disabled by default. To enable it, set an OpenAI-compatible endpoint and a model, then restart WHMapper. Any OpenAI-compatible API works: a cloud provider (OpenAI, Mistral, Anthropic, OpenRouter…) or a local model (Ollama, vLLM, LM Studio…). See [AI report for System Intel](./installation.md#ai-report-for-system-intel) for endpoint examples.
 
 ```ini title="/etc/whmapper.env"
 Intel__Ai__Endpoint=http://localhost:11434/v1
@@ -443,10 +443,6 @@ Intel__Ai__ApiKey=
   }
 }
 ```
-
-:::info Network access
-The WHMapper server needs outbound HTTPS access to `zkillboard.com` for the Intel dialog, and to your AI endpoint for the AI report.
-:::
 
 ## Updating
 

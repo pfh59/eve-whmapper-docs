@@ -178,32 +178,14 @@ The AI report is **disabled by default**. The rest of the dialog works without i
 
 An administrator enables it by setting an AI model in the WHMapper configuration. Any model with an **OpenAI-compatible API** works: a cloud provider (OpenAI, Mistral, Anthropic, OpenRouter…) or a model running on your own server (Ollama, vLLM, LM Studio…).
 
-| Setting | Environment variable | Docker variable | Description |
-|---|---|---|---|
-| `Intel.Ai.Endpoint` | `Intel__Ai__Endpoint` | `INTEL_AI_ENDPOINT` | Base URL of the OpenAI-compatible API |
-| `Intel.Ai.Model` | `Intel__Ai__Model` | `INTEL_AI_MODEL` | Model name, as known by the endpoint |
-| `Intel.Ai.ApiKey` | `Intel__Ai__ApiKey` | `INTEL_AI_API_KEY` | API key; leave empty for a local server that does not need one |
-| `Intel.Ai.TimeoutSeconds` | `Intel__Ai__TimeoutSeconds` | — | Maximum time to wait for the model, in seconds (default `120`) |
+| Setting | Environment variable | Description |
+|---|---|---|
+| `Intel.Ai.Endpoint` | `Intel__Ai__Endpoint` | Base URL of the OpenAI-compatible API |
+| `Intel.Ai.Model` | `Intel__Ai__Model` | Model name, as known by the endpoint |
+| `Intel.Ai.ApiKey` | `Intel__Ai__ApiKey` | API key; leave empty for a local server that does not need one |
+| `Intel.Ai.TimeoutSeconds` | `Intel__Ai__TimeoutSeconds` | Maximum time to wait for the model, in seconds (default `120`) |
 
-The report is enabled when both **Endpoint** and **Model** are set. See the installation guide for the steps: [Docker](../GettingStarted/installation.md#ai-report-for-system-intel) or [Self-Hosted](../GettingStarted/installation.md#configuration-reference).
-
-### Endpoint examples {#endpoint-examples}
-
-| Provider | Endpoint | API key | Model names |
-|---|---|---|---|
-| OpenAI | `https://api.openai.com/v1` | Required | [OpenAI models](https://platform.openai.com/docs/models) |
-| Anthropic | `https://api.anthropic.com/v1` | Required | [Anthropic models](https://docs.anthropic.com/en/docs/about-claude/models), e.g. `claude-haiku-5-5` |
-| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | Required | [Gemini models](https://ai.google.dev/gemini-api/docs/models) |
-| Ollama (local) | `http://localhost:11434/v1` | Leave empty | Any model pulled with `ollama pull`, e.g. `qwen3:14b` |
-
-This list is **not exhaustive**: any other provider or server with an OpenAI-compatible chat completions API works the same way. Check your provider's documentation for its endpoint and model names.
-
-- When WHMapper runs in Docker, `localhost` is the WHMapper container itself: point to the host or container running Ollama instead (e.g. `http://your-ollama-host:11434/v1`).
-- A local model on a CPU can take minutes per report: raise `Intel.Ai.TimeoutSeconds` if the report shows *AI report unavailable*.
-
-:::note Tested model
-The AI report was tested with **Claude Haiku 5.5** (`claude-haiku-5-5`) through the Anthropic endpoint. Other providers and models should work, but the quality and length of the report depend on the model.
-:::
+The report is enabled when both **Endpoint** and **Model** are set. See [Installation → AI report for System Intel](../GettingStarted/installation.md#ai-report-for-system-intel) for endpoint examples (OpenAI, Anthropic, Gemini, Ollama) and the steps for Docker and self-hosted installs.
 
 :::info What is sent to the AI model
 Only the killboard data of the system: its name, the analysis, the hulls, the resident corporations and alliances and the Top 10. Nothing from your maps, signatures, notes or characters is sent.
