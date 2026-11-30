@@ -417,6 +417,36 @@ sc.exe start "WHMapper"
 | `Instances.SingleTenantMode` | `Instances__SingleTenantMode` | `false` | Allow only one instance on the deployment (see [Single-Tenant Mode](../Module/instance.md#single-tenant-mode)) |
 | `DisableSignalRCertificateValidation` | `DisableSignalRCertificateValidation` | `false` | Disable TLS validation for SignalR (local/dev only) |
 | `Serilog.MinimumLevel.Default` | `Serilog__MinimumLevel__Default` | `Warning` | Log level |
+| `Intel.Ai.Endpoint` | `Intel__Ai__Endpoint` | *(empty)* | Base URL of an OpenAI-compatible API for the [System Intel](../Module/intel.md) AI report. Empty = AI report disabled |
+| `Intel.Ai.Model` | `Intel__Ai__Model` | *(empty)* | Model name, as known by the endpoint. Empty = AI report disabled |
+| `Intel.Ai.ApiKey` | `Intel__Ai__ApiKey` | *(empty)* | API key of the AI provider; leave empty for a local server that does not need one |
+| `Intel.Ai.TimeoutSeconds` | `Intel__Ai__TimeoutSeconds` | `120` | Maximum time to wait for the AI model, in seconds |
+
+### AI report for System Intel
+
+The [System Intel](../Module/intel.md) AI report is disabled by default. To enable it, set an OpenAI-compatible endpoint and a model, then restart WHMapper. Any OpenAI-compatible API works: a cloud provider (OpenAI, Mistral, Anthropic, OpenRouter…) or a local model (Ollama, vLLM, LM Studio…).
+
+```ini title="/etc/whmapper.env"
+Intel__Ai__Endpoint=http://localhost:11434/v1
+Intel__Ai__Model=qwen3:14b
+Intel__Ai__ApiKey=
+```
+
+```json title="C:\whmapper\appsettings.Production.json"
+{
+  "Intel": {
+    "Ai": {
+      "Endpoint": "https://api.openai.com/v1",
+      "Model": "your_model_name",
+      "ApiKey": "your_api_key"
+    }
+  }
+}
+```
+
+:::info Network access
+The WHMapper server needs outbound HTTPS access to `zkillboard.com` for the Intel dialog, and to your AI endpoint for the AI report.
+:::
 
 ## Updating
 
