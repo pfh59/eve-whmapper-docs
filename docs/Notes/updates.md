@@ -9,7 +9,19 @@ All notable changes to EVE Wormhole Mapper are listed here. Full details are ava
 
 
 
-## EVE Wormhole Mapper v3.4.1 <span class="badge badge--success">Latest</span>
+## EVE Wormhole Mapper v3.5.0 <span class="badge badge--success">Latest</span>
+*Nov 30, 2026* · Read [**What's new in EVE-WHMAPPER v3.5.0**](https://github.com/pfh59/eve-whmapper/releases/tag/v3.5.0)
+
+- **System Intel**: a new **Intel** link in the System window opens a dialog built from zKillboard data. It shows who probably lives in the system, its activity profile (PVE or PVP), active timezone and likely fleet composition, plus the 50 most recent kills and the zKillboard Top 10. See [System Intel](../Module/intel.md).
+- **AI report (optional)**: a short summary written in your browser language, with any OpenAI-compatible model (OpenAI, Anthropic, Gemini, a local Ollama…). Disabled by default; tested with Claude Haiku 5.5.
+- **Map**: a system added with right-click → *Add System* is placed at the right-click position.
+- **UI**: uniform dialog buttons (red Cancel/Close, green confirmations).
+
+:::info Upgrade notes
+No database migration. The server needs outbound HTTPS access to `zkillboard.com`. The AI report stays disabled until you set `Intel__Ai__Endpoint` and `Intel__Ai__Model` (and `Intel__Ai__ApiKey` for a cloud provider): see [Installation → AI report for System Intel](../GettingStarted/installation.md#ai-report-for-system-intel).
+:::
+
+## EVE Wormhole Mapper v3.4.1
 *Nov 14, 2026* · Read [**What's new in EVE-WHMAPPER v3.4.1**](https://github.com/pfh59/eve-whmapper/releases/tag/v3.4.1)
 
 - **Instance**: name and description edits are now saved.
